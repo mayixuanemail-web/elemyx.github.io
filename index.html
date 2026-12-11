@@ -3,17 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>个人主页</title>
+  <title>网页路径与 index.html 演示</title>
   <style>
     :root {
       color-scheme: light dark;
       --bg: #FAF9F5;
       --surface: #FFFFFF;
+      --surface-alt: #F3F1EA;
       --fg: #1F1E1D;
       --muted: #6E6D68;
       --border: #E8E5DC;
       --accent: #D97757;
       --accent-soft: rgba(217, 119, 87, 0.1);
+      --danger: #B91C1C;
+      --danger-soft: rgba(185, 28, 28, 0.08);
       --shadow: 0 2px 12px rgba(31, 30, 29, 0.04);
     }
 
@@ -21,127 +24,343 @@
       :root {
         --bg: #1F1E1D;
         --surface: #282725;
+        --surface-alt: #21201E;
         --fg: #F3F1EA;
         --muted: #A3A199;
         --border: #3A3834;
         --accent: #DA7756;
         --accent-soft: rgba(218, 119, 86, 0.14);
+        --danger: #F87171;
+        --danger-soft: rgba(248, 113, 113, 0.12);
         --shadow: 0 2px 16px rgba(0, 0, 0, 0.25);
       }
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
       background-color: var(--bg);
       color: var(--fg);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-      padding: 24px;
+      line-height: 1.7;
+      padding: 40px 20px 64px;
       -webkit-font-smoothing: antialiased;
     }
 
-    main {
-      width: 100%;
-      max-width: 480px;
-      background-color: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 48px 36px;
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    header {
       text-align: center;
-      box-shadow: var(--shadow);
-      animation: fadeUp 0.5s ease-out both;
+      padding: 12px 0 8px;
     }
 
-    .mark {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      background-color: var(--accent-soft);
-      color: var(--accent);
-      margin-bottom: 24px;
-    }
-
-    .mark svg {
-      width: 24px;
-      height: 24px;
-    }
-
-    h1 {
-      font-family: Georgia, "Times New Roman", "Noto Serif SC", "Songti SC", "STSong", serif;
-      font-size: 1.85rem;
-      font-weight: 500;
-      letter-spacing: -0.015em;
-      line-height: 1.3;
-      margin-bottom: 14px;
-    }
-
-    p {
-      font-size: 0.96rem;
-      color: var(--muted);
-      line-height: 1.7;
-      margin-bottom: 28px;
-    }
-
-    .status {
+    .badge {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 6px 14px;
+      padding: 5px 14px;
       border-radius: 999px;
-      border: 1px solid var(--border);
-      background-color: var(--bg);
+      background: var(--accent-soft);
+      color: var(--accent);
       font-size: 0.82rem;
+      font-weight: 500;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-family: Georgia, "Times New Roman", "Noto Serif SC", "Songti SC", serif;
+      font-size: 2rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
       color: var(--muted);
-      letter-spacing: 0.02em;
+      font-size: 0.96rem;
     }
 
-    .dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background-color: var(--accent);
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 26px 28px;
+      box-shadow: var(--shadow);
     }
 
-    @keyframes fadeUp {
-      from {
-        opacity: 0;
-        transform: translateY(8px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+    .card h2 {
+      font-family: Georgia, "Times New Roman", "Noto Serif SC", "Songti SC", serif;
+      font-size: 1.25rem;
+      font-weight: 500;
+      margin-bottom: 12px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-bottom: 14px;
+    }
+
+    .card p:last-child { margin-bottom: 0; }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.86em;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 2px 6px;
+      border-radius: 6px;
+      color: var(--fg);
+    }
+
+    .live-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 0.88rem;
+      display: grid;
+      gap: 6px;
+    }
+
+    .live-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: baseline;
+    }
+
+    .live-label {
+      color: var(--muted);
+      min-width: 112px;
+      font-size: 0.84rem;
+    }
+
+    .tree {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      line-height: 1.8;
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    .tree .hi { color: var(--accent); font-weight: 600; }
+    .tree .dim { color: var(--muted); }
+
+    .links {
+      display: grid;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .link-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--fg);
+      text-decoration: none;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .link-item:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .link-item.danger:hover {
+      border-color: var(--danger);
+    }
+
+    .link-title {
+      font-weight: 500;
+      font-size: 0.94rem;
+      margin-bottom: 2px;
+    }
+
+    .link-desc {
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+
+    .tag {
+      flex-shrink: 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .tag.danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .sim-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .sim-btn {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--fg);
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.84rem;
+      transition: all 0.15s ease;
+    }
+
+    .sim-btn:hover, .sim-btn.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
     }
   </style>
 </head>
 <body>
-  <main>
-    <div class="mark" aria-hidden="true">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-        <line x1="12" y1="3" x2="12" y2="21" />
-        <line x1="3" y1="12" x2="21" y2="12" />
-        <line x1="5.64" y1="5.64" x2="18.36" y2="18.36" />
-        <line x1="18.36" y1="5.64" x2="5.64" y2="18.36" />
-      </svg>
-    </div>
-    <h1>个人主页</h1>
-    <p>页面整理中，敬请期待。</p>
-    <div class="status">
-      <span class="dot" aria-hidden="true"></span>
-      <span>Coming Soon</span>
-    </div>
+  <main class="container">
+    <header>
+      <div class="badge">Live Demo · 根目录 index.html</div>
+      <h1>网页路径与 index.html</h1>
+      <p class="subtitle">你现在看到的，就是仓库根目录下的 <code>index.html</code></p>
+    </header>
+
+    <section class="card">
+      <h2>1. 你现在在哪？</h2>
+      <p>浏览器地址栏里的路径，本质上就是在向服务器“按文件夹找文件”。下面实时读取了你当前页面的真实地址：</p>
+      <div class="live-box">
+        <div class="live-row">
+          <span class="live-label">完整 URL</span>
+          <code id="live-href">-</code>
+        </div>
+        <div class="live-row">
+          <span class="live-label">路径 pathname</span>
+          <code id="live-path">-</code>
+        </div>
+        <div class="live-row">
+          <span class="live-label">实际文件</span>
+          <code>/index.html（仓库根目录的默认入口）</code>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>2. 本仓库的真实文件树</h2>
+      <p>这个网页仓库里现在只有下面这 3 个页面文件，对照着点一点，就能直观理解路径和 <code>index.html</code> 的关系：</p>
+      <div class="tree">elemyx.github.io/
+├── <span class="hi">index.html</span>          <span class="dim">← 你现在在这里（访问根目录自动打开）</span>
+├── about/
+│   └── <span class="hi">index.html</span>      <span class="dim">← 子目录里有 index.html，访问 ./about/ 自动打开</span>
+└── notes/
+    └── demo.html       <span class="dim">← 没有 index.html，必须写全 ./notes/demo.html</span></div>
+    </section>
+
+    <section class="card">
+      <h2>3. 动手点点看（观察浏览器地址栏变化）</h2>
+      <p>点击下面 3 个链接，注意看浏览器顶部地址栏和页面内容：</p>
+      <div class="links">
+        <a class="link-item" href="./about/">
+          <div>
+            <div class="link-title">进入 about 目录（不写文件名）</div>
+            <div class="link-desc">服务器发现你访问的是文件夹，会自动寻找并展示 <code>about/index.html</code></div>
+          </div>
+          <span class="tag">href="./about/"</span>
+        </a>
+
+        <a class="link-item" href="./notes/demo.html">
+          <div>
+            <div class="link-title">进入 notes 里的 demo.html（写全文件名）</div>
+            <div class="link-desc">因为文件名不是 <code>index.html</code>，路径里必须明确写出文件名</div>
+          </div>
+          <span class="tag">href="./notes/demo.html"</span>
+        </a>
+
+        <a class="link-item danger" href="./notes/">
+          <div>
+            <div class="link-title">试试只访问 notes 目录（会触发 404）</div>
+            <div class="link-desc"><code>notes/</code> 里没有 <code>index.html</code>，服务器不知道该展示谁，只能报 404</div>
+          </div>
+          <span class="tag danger">href="./notes/"</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>4. 相对路径 vs 根绝对路径（GitHub Pages 常见坑）</h2>
+      <p>点一下不同的写法，看看浏览器基于你当前网址会把它们解析成什么真实地址：</p>
+      <div class="sim-controls">
+        <button class="sim-btn active" data-target="./about/">./about/</button>
+        <button class="sim-btn" data-target="about/">about/</button>
+        <button class="sim-btn" data-target="/about/">/about/</button>
+      </div>
+      <div class="live-box">
+        <div class="live-row">
+          <span class="live-label">写法</span>
+          <code id="sim-input">./about/</code>
+        </div>
+        <div class="live-row">
+          <span class="live-label">浏览器解析结果</span>
+          <code id="sim-result">-</code>
+        </div>
+        <div class="live-row">
+          <span class="live-label">说明</span>
+          <span id="sim-note" style="color: var(--muted); font-size: 0.85rem;">-</span>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <script>
+    document.getElementById('live-href').textContent = window.location.href;
+    document.getElementById('live-path').textContent = window.location.pathname;
+
+    const notes = {
+      './about/': '以 ./ 开头：相对当前目录查找。无论部署在子路径还是根域名下都安全。',
+      'about/': '不带斜杠开头：和 ./about/ 效果相同，也是相对当前目录。',
+      '/about/': '以 / 开头：直接回到整个域名根目录！如果仓库挂在 /elemyx.github.io/ 下，它会丢掉仓库名导致 404。'
+    };
+
+    function updateSim(target) {
+      document.getElementById('sim-input').textContent = target;
+      try {
+        document.getElementById('sim-result').textContent = new URL(target, window.location.href).href;
+      } catch (e) {
+        document.getElementById('sim-result').textContent = target;
+      }
+      document.getElementById('sim-note').textContent = notes[target] || '';
+    }
+
+    document.querySelectorAll('.sim-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.sim-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        updateSim(btn.dataset.target);
+      });
+    });
+
+    updateSim('./about/');
+  </script>
 </body>
 </html>
